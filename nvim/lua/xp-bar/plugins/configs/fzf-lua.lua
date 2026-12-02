@@ -145,6 +145,8 @@ end, {
   complete = 'file'
 })
 
+vim.keymap.set("n", "<C-S-f>", '<cmd>Rg<CR>', {silent = true})
+
 vim.api.nvim_create_user_command('Diff', function (args)
   local a = args.args
   local ref = (a and string.len(a) > 0) and args.args or 'HEAD'
