@@ -33,3 +33,23 @@ end, {silent = true})
 vim.keymap.set({'n'}, 'gsi', function ()
   require('gitsigns').nav_hunk('prev')
 end, {silent = true})
+
+vim.keymap.set({'n'}, 'gsk', function ()
+  require('gitsigns').preview_hunk_inline()
+end, {silent = true})
+
+vim.keymap.set({'n'}, 'gsa', function ()
+  require('gitsigns').stage_hunk()
+end, {silent = true})
+
+vim.keymap.set({'v'}, 'gsa', function ()
+  require('gitsigns').stage_hunk({ vim.fn.line('.'), vim.fn.line('v') })
+end, {silent = true})
+
+vim.keymap.set({'n'}, 'gsr', function ()
+  require('gitsigns').reset_hunk()
+end, {silent = true})
+
+vim.keymap.set({'v'}, 'gsr', function ()
+  require('gitsigns').reset_hunk({ vim.fn.line('.'), vim.fn.line('v') })
+end, {silent = true})
