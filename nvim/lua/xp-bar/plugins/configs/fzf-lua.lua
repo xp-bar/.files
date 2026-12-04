@@ -148,10 +148,8 @@ end, {
 vim.keymap.set("n", "<C-S-f>", '<cmd>Rg<CR>', {silent = true})
 
 vim.api.nvim_create_user_command('Diff', function (args)
-  local a = args.args
-  local ref = (a and string.len(a) > 0) and args.args or 'HEAD'
-
-  git_diff({ref = ref})
+  local _, _, ref, ref1 = args.args:find('([%w~^]+)[%.%.]*([%w~^]*)')
+  git_diff({ref = ref or 'HEAD', ref1 = ref1})
 end, {
     bang = true,
     nargs = '?',
@@ -172,6 +170,7 @@ end, {
       end
       table.insert(branches, 'HEAD')
       table.insert(branches, 'HEAD^')
+      table.insert(branches, 'HEAD~')
 
       return branches
     end
